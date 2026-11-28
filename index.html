@@ -3,7 +3,308 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>MartinCorp IT Support Portal</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body></body>
+  <body>
+    <header id="top-header">
+      <div class="header-container">
+        <div class="brand">
+          <img
+             <img src="logo.jpg" alt="Website Logo" class="logo">
+          <div>
+            <h1>MartinCorp IT Support Portal</h1>
+            <p class="tagline">
+              Internal Technical Assistance &amp; Ticket Tracking
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#submit-ticket">Submit a Ticket</a></li>
+            <li><a href="#sample-tickets">Recent Tickets</a></li>
+            <li><a href="#it-guidelines">Support Guidelines</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-grid">
+      <div class="primary-column">
+        <!-- Ticket Submission Section -->
+        <section id="submit-ticket" class="card" aria-labelledby="form-heading">
+          <h2 id="form-heading">Submit an IT Concern</h2>
+          <p class="section-intro">
+            Complete all required fields marked with an asterisk (*). Your
+            browser will validate entries before submission.
+          </p>
+
+          <form action="#submit-ticket" method="get">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="emp-id">Employee ID *</label>
+                <input
+                  type="text"
+                  id="emp-id"
+                  name="employee_id"
+                  placeholder="e.g., 2026-0044"
+                  pattern="[0-9]{4}-[0-9]{4}"
+                  title="Format: Four digits, a hyphen, and four digits (e.g., 2026-0044)"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="full-name">Full Name *</label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="full_name"
+                  placeholder="e.g., Martin Reyes"
+                  minlength="2"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="company-email">Company Email *</label>
+                <input
+                  type="email"
+                  id="company-email"
+                  name="company_email"
+                  placeholder="martin.reyes@martincorp.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="date-reported">Date Reported *</label>
+                <input
+                  type="date"
+                  id="date-reported"
+                  name="date_reported"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="department">Department *</label>
+                <select id="department" name="department" required>
+                  <option value="">-- Select Department --</option>
+                  <option value="engineering">Engineering &amp; Product</option>
+                  <option value="finance">Finance &amp; Accounting</option>
+                  <option value="hr">Human Resources</option>
+                  <option value="marketing">
+                    Marketing &amp; Communications
+                  </option>
+                  <option value="operations">Operations &amp; Logistics</option>
+                  <option value="sales">Sales &amp; Account Management</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="issue-category">Issue Category *</label>
+                <select id="issue-category" name="issue_category" required>
+                  <option value="">-- Select Category --</option>
+                  <option value="hardware">Hardware / Workstation</option>
+                  <option value="software">Software &amp; Licensing</option>
+                  <option value="network">Network / VPN / Wi-Fi</option>
+                  <option value="access">Account &amp; Password Access</option>
+                  <option value="security">Security Incident</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="priority-fieldset">
+              <legend>Priority Level *</legend>
+              <div class="radio-group">
+                <label class="radio-option" for="priority-low">
+                  <input
+                    type="radio"
+                    id="priority-low"
+                    name="priority"
+                    value="low"
+                    required
+                  />
+                  <span>Low (Minor inconvenience)</span>
+                </label>
+
+                <label class="radio-option" for="priority-medium">
+                  <input
+                    type="radio"
+                    id="priority-medium"
+                    name="priority"
+                    value="medium"
+                  />
+                  <span>Medium (Workaround available)</span>
+                </label>
+
+                <label class="radio-option" for="priority-high">
+                  <input
+                    type="radio"
+                    id="priority-high"
+                    name="priority"
+                    value="high"
+                  />
+                  <span>High (Work blocked)</span>
+                </label>
+
+                <label class="radio-option" for="priority-critical">
+                  <input
+                    type="radio"
+                    id="priority-critical"
+                    name="priority"
+                    value="critical"
+                  />
+                  <span>Critical (System-wide outage)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="issue-description">Issue Description *</label>
+              <textarea
+                id="issue-description"
+                name="issue_description"
+                rows="5"
+                minlength="15"
+                placeholder="Provide steps to reproduce the issue, error messages, and asset tag numbers if applicable..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="attachment"
+                >Attachment (Screenshot or Error Log)</label
+              >
+              <input
+                type="file"
+                id="attachment"
+                name="attachment"
+                accept=".png,.jpg,.jpeg,.pdf,.txt,.log"
+              />
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input
+                type="checkbox"
+                id="confirm-accuracy"
+                name="confirm_accuracy"
+                required
+              />
+              <label for="confirm-accuracy">
+                I confirm that the information provided above is accurate and
+                does not contain sensitive passwords. *
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">
+                Submit IT Ticket
+              </button>
+              <button type="reset" class="btn-secondary">Clear Form</button>
+            </div>
+          </form>
+        </section>
+
+        <section
+          id="sample-tickets"
+          class="card"
+          aria-labelledby="table-heading"
+        >
+          <h2 id="table-heading">Sample Support Tickets</h2>
+          <p class="section-intro">
+            Reference recent ticket submissions and expected service turnaround
+            times.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <caption>
+                Active and Recently Resolved Company IT Support Tickets (Q4)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ticket ID</th>
+                  <th scope="col">Employee</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TCK-2081</td>
+                  <td>Elena Vance</td>
+                  <td>Finance</td>
+                  <td>Software &amp; Licensing</td>
+                  <td><span class="badge priority-high">High</span></td>
+                  <td>2026-11-24</td>
+                  <td>In Progress</td>
+                </tr>
+                
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+     
+      <aside
+        id="it-guidelines"
+        class="sidebar-panel"
+        aria-labelledby="aside-heading"
+      >
+        <h2 id="aside-heading">IT Helpdesk Guidelines</h2>
+
+        <div class="notice-box">
+          <h3>Emergency Outage Hotline</h3>
+          <p>
+            For immediate security breaches or total floor network outages, call
+            <strong>Ext. 4911</strong> immediately after filing a Critical
+            ticket.
+          </p>
+        </div>
+
+        <h3>Service Level Targets</h3>
+        <ul class="sla-list">
+          <li><strong>Critical:</strong> Response within 30 minutes</li>
+          <li><strong>High:</strong> Response within 2 business hours</li>
+          <li><strong>Medium:</strong> Response within 1 business day</li>
+          <li><strong>Low:</strong> Response within 3 business days</li>
+        </ul>
+
+        <h3>Quick Troubleshooting</h3>
+        <ol class="tips-list">
+          <li>Restart your workstation and docking station.</li>
+          <li>Verify Ethernet or corporate Wi-Fi connectivity.</li>
+          <li>Clear browser cache for web application errors.</li>
+          <li>Capture a full-screen screenshot with timestamps.</li>
+        </ol>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <p>
+          &copy; 2026 Martincorp Internal Information Technology Department. All
+          rights reserved.
+        </p>
+        <p>
+          Helpdesk Hours: Monday – Friday, 7:00 AM – 7:00 PM | Support Desk:
+          <a href="mailto:it-helpdesk@Martincorp.com"
+            >it-helpdesk@Martincorp.com</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
