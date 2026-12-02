@@ -58,14 +58,16 @@ body {
     -apple-system,
     BlinkMacSystemFont,
     sans-serif;
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
   font-weight: 700;
   color: #111827;
   text-align: center;
-  letter-spacing: -0.02em;
-  margin: 0 auto 2rem;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 0 auto 2.5rem;
   position: relative;
-  padding-bottom: 0.75rem;
+  padding: 0 1rem 1rem;
+  text-wrap: balance;
 }
 
 .category-title::after {
@@ -74,10 +76,10 @@ body {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 48px;
-  height: 3px;
-  background-color: #111827; /* Swap with your brand's primary color */
-  border-radius: 2px;
+  width: 64px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff4500, #ff8a50);
+  border-radius: 999px;
 }
 
 .nav-links {
@@ -181,63 +183,113 @@ body {
 
 /* Category Card Styling */
 .category-card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 24px;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(145deg, #ffffff 0%, #f7f7f8 100%);
+  border-radius: 20px;
+  padding: 18px 18px 24px;
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e8e8ea;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+  overflow: hidden;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease;
 }
 
-/* Hover Effects */
-.category-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
-  border-color: #ce1141; /* Classic Jordan Red Accent */
+.category-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #ff4500, #ff8a50);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+  transform: translateY(-7px);
+  border-color: #ffb399;
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.13);
+  outline: none;
+}
+
+.category-card:hover::before,
+.category-card:focus-visible::before {
+  transform: scaleX(1);
 }
 
 /* Image Container & Zoom Effect */
 .category-card img {
   width: 100%;
-  height: 180px;
+  height: 190px;
   object-fit: contain; /* Keeps sneakers from getting cropped */
-  background-color: #f9f9fb;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  padding: 12px;
-  transition: transform 0.3s ease;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #f1f1f3 100%);
+  border-radius: 15px;
+  margin-bottom: 18px;
+  padding: 16px;
+  transition: transform 0.35s ease;
 }
 
 .category-card:hover img {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 /* Title & Product Count */
 .category-card h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   color: #111111;
+  transition: color 0.2s ease;
+}
+
+.category-card:hover h3,
+.category-card:focus-visible h3 {
+  color: #e83f00;
 }
 
 .category-card p {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #707072;
-  background-color: #f4f4f6;
-  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5f6065;
+  background-color: #eeeeef;
+  padding: 5px 13px;
   border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .category-card {
+    padding: 14px 14px 20px;
+    border-radius: 16px;
+  }
+
+  .category-card img {
+    height: 150px;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-card::before,
+  .category-card img,
+  .category-card h3 {
+    transition: none;
+  }
 }
 
 /* Main Coupon Card Wrapper */
