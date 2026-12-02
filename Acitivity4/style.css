@@ -1,0 +1,396 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  line-height: 1.6;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 5%;
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.header .logo {
+  height: 45px;
+  width: auto;
+  /* Inverts black logo to white if needed; remove if your PNG is already white */
+  filter: brightness(0) invert(1);
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.header p {
+  font-size: 0.85rem;
+  color: #a3a3a3;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #f5f5f5;
+  padding: 14px 5%;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.category-title {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+  letter-spacing: -0.02em;
+  margin: 0 auto 2rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.category-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 3px;
+  background-color: #111827; /* Swap with your brand's primary color */
+  border-radius: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111111;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #ff4500;
+  border-bottom: 2px solid #ff4500;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 75vh;
+  padding: 60px 8%;
+  background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
+  color: #ffffff;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  max-width: 700px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: #cccccc;
+  max-width: 550px;
+  margin-bottom: 32px;
+}
+
+/* Call to Action Button */
+.btn {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 32px;
+  border-radius: 30px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #ff4500;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+}
+
+/* Category Card Styling */
+.category-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Hover Effects */
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  border-color: #ce1141; /* Classic Jordan Red Accent */
+}
+
+/* Image Container & Zoom Effect */
+.category-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain; /* Keeps sneakers from getting cropped */
+  background-color: #f9f9fb;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  padding: 12px;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Title & Product Count */
+.category-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: #111111;
+}
+
+.category-card p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #707072;
+  background-color: #f4f4f6;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Main Coupon Card Wrapper */
+.coupon {
+  border: 4px dashed #bbb;
+  width: 80%;
+  max-width: 380px;
+  border-radius: 15px;
+  margin: 20px auto;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background-color: #f4f4f4;
+}
+
+/* Product Image */
+.coupon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Inner Sections */
+.container {
+  padding: 16px 20px;
+  background-color: #f4f4f4;
+}
+
+/* Offer Heading */
+.container h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  color: #111;
+  letter-spacing: 0.5px;
+}
+
+/* Product Name */
+.container p {
+  margin: 6px 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+/* Promo Code Badge */
+.promo {
+  background-color: #e2e2e2;
+  color: #000;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* Expiration Text */
+.expire {
+  color: #d9534f !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  margin-top: 10px !important;
+}
+
+.container {
+  width: 200px; /* Adjust this to your preferred size */
+}
+
+.container img {
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  display: block; /* Removes extra space underneath the image */
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #555;
+  font-size: 0.9rem;
+  border-top: 1px solid #eaeaea;
+}
+/* Reset & Base Styles for the Sections */
+#about,
+#contact {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 50px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#about:hover,
+#contact:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Headings */
+.about-section h2,
+.contact-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Paragraphs */
+.about-section p,
+.contact-section p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* --- ABOUT US SPECIFIC DESIGN (Light & Crisp) --- */
+.about-section {
+  background-color: #f8f9fa;
+  color: #111111;
+  border-left: 6px solid #111111;
+}
+
+.about-section p {
+  color: #444444;
+}
+
+/* --- CONTACT US SPECIFIC DESIGN (Dark & Bold) --- */
+.contact-section {
+  background-color: #ffffff;
+  color: #060404;
+  border-left: 6px solid #000000; /* Athletic orange accent */
+}
+
+.contact-section p {
+  color: #000000;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  #about,
+  #contact {
+    margin: 20px 15px;
+    padding: 35px 25px;
+  }
+
+  .about-section h2,
+  .contact-section h2 {
+    font-size: 1.6rem;
+  }
+}

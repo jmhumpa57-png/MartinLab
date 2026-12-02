@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Categories</title>
+    <style>
+      .category-section {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+      }
+
+      .category-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.8rem;
+        color: #222;
+      }
+
+      /* Responsive Grid */
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      /* Category Card */
+      .category-card {
+        display: block;
+        text-decoration: none;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        text-align: center;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .category-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .category-card h3 {
+        margin: 15px 0 5px;
+        font-size: 1.1rem;
+        color: #333;
+      }
+
+      .category-card p {
+        margin: 0 0 15px;
+        font-size: 0.85rem;
+        color: #777;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="category-section">
+      <h2 class="category-title">Shop by Category</h2>
+
+      <div class="category-grid">
+        <!-- Category 1 -->
+        <a href="/category/electronics" class="category-card">
+          <img src="https://placeholder.com" alt="Electronics" />
+          <h3>Electronics</h3>
+          <p>120 Products</p>
+        </a>
+
+        <!-- Category 2 -->
+        <a href="/category/clothing" class="category-card">
+          <img src="https://placeholder.com" alt="Clothing" />
+          <h3>Clothing</h3>
+          <p>85 Products</p>
+        </a>
+
+        <!-- Category 3 -->
+        <a href="/category/home-living" class="category-card">
+          <img src="https://placeholder.com" alt="Home & Living" />
+          <h3>Home & Living</h3>
+          <p>64 Products</p>
+        </a>
+
+        <!-- Category 4 -->
+        <a href="/category/accessories" class="category-card">
+          <img src="https://placeholder.com" alt="Accessories" />
+          <h3>Accessories</h3>
+          <p>42 Products</p>
+        </a>
+      </div>
+    </section>
+  </body>
+</html>
